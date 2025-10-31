@@ -1,32 +1,55 @@
 import React from "react";
-import { Home, Inbox, FolderKanban, Users, Settings } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { Home, ListCheck, Mail, FolderKanban, Users } from "lucide-react";
 
 export default function Sidebar() {
-  return (
-    <aside className="w-64 bg-white border-r flex flex-col justify-between">
-      <div>
-        <div className="p-4 font-extrabold text-2xl text-indigo-600 tracking-tight">
-          TaskFlow
-        </div>
+  const location = useLocation();
 
-        <nav className="space-y-2 mt-4">
-          <NavItem icon={<Home size={18} />} label="Home" />
-          <NavItem icon={<Inbox size={18} />} label="Inbox" />
-          <NavItem icon={<FolderKanban size={18} />} label="Projects" />
-          <NavItem icon={<Users size={18} />} label="Team" />
+  // Highlight active route
+  const linkStyle = (path) =>
+    `flex items-center gap-3 px-4 py-2 rounded-lg transition-all duration-200 font-medium ${
+      location.pathname === path
+        ? "bg-[#415A77] text-[#E0E1DD]"
+        : "text-[#E0E1DD] hover:bg-[#415A77]/60 hover:text-[#E0E1DD]"
+    }`;
+
+  return (
+    <aside className="w-64 bg-[#0D1B2A] text-[#E0E1DD] flex flex-col justify-between p-6 min-h-screen">
+      {/* Top Section */}
+      <div>
+        {/* Logo */}
+        <h1 className="text-2xl font-bold mb-10 text-[#E0E1DD] tracking-wide">
+          TaskFlow
+        </h1>
+
+        {/* Navigation Links */}
+        <nav className="space-y-2">
+          <Link to="/" className={linkStyle("/")}>
+            <Home size={18} /> Dashboard
+          </Link>
+
+          <Link to="/mytasks" className={linkStyle("/mytasks")}>
+            <ListCheck size={18} /> My Tasks
+          </Link>
+
+          <Link to="/workspace" className={linkStyle("/workspace")}>
+            <Users size={18} /> My Workspace
+          </Link>
+
+          <Link to="/inbox" className={linkStyle("/inbox")}>
+            <Mail size={18} /> Inbox
+          </Link>
+
+          <Link to="/projects" className={linkStyle("/projects")}>
+            <FolderKanban size={18} /> Projects
+          </Link>
         </nav>
       </div>
 
-      <div className="p-4 border-t">
-        <NavItem icon={<Settings size={18} />} label="Settings" />
-      </div>
+      {/* Footer Section */}
+      <footer className="text-sm text-[#778DA9] mt-8 border-t border-[#415A77]/30 pt-4">
+        <p>© 2025 TaskFlow</p>
+      </footer>
     </aside>
   );
 }
-
-const NavItem = ({ icon, label }) => (
-  <div className="flex items-center px-4 py-2 hover:bg-gray-100 rounded-md cursor-pointer text-gray-700">
-    <span className="mr-3">{icon}</span>
-    {label}
-  </div>
-);

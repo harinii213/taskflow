@@ -1,6 +1,6 @@
-module.exports = {
+mmodule.exports = {
   plugins: {
-    '@tailwindcss/postcss': {},
+    tailwindcss: {},
     autoprefixer: {},
   },
-}
+};
