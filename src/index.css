@@ -2,17 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------
+   GLOBAL BODY STYLES
+--------------------------------*/
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans',
+    'Helvetica Neue', sans-serif;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  @apply bg-gray-100 text-gray-800;
+
+  @apply bg-[#0D1B2A] text-[#E0E1DD];
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/* ------------------------------
+   🔥 CUSTOM GLASS UI UTILITIES
+--------------------------------*/
+
+/* Glass card background */
+.glass-card {
+  @apply bg-white/10 backdrop-blur-2xl border border-white/20 shadow-xl rounded-3xl;
+}
+
+/* Premium input box */
+.input-box {
+  @apply w-full p-3 rounded-xl 
+         bg-white/20 text-[#E0E1DD]
+         placeholder-[#E0E1DD]/60 
+         border border-white/30 
+         backdrop-blur-xl 
+         focus:ring-2 focus:ring-[#778DA9] focus:outline-none
+         transition;
+}
+
+/* Primary TaskFlow button */
+.btn-primary {
+  @apply w-full bg-[#415A77] text-white p-3 rounded-xl shadow-lg 
+         hover:bg-[#1B263B] transition font-semibold;
+}
+
+/* ------------------------------
+   BONUS DESIGN IMPROVEMENTS
+--------------------------------*/
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1B263B;
+}
+::-webkit-scrollbar-thumb {
+  background: #778DA9;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A9BFD8;
+}
+
+/* Text selection color */
+::selection {
+  background: #415A77;
+  color: white;
+}
+
+/* Fade in animation for pages */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.4s ease;
 }

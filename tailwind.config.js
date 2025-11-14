@@ -9,6 +9,8 @@ module.exports = {
           slate: "#415A77",
           light: "#778DA9",
           pale: "#E0E1DD",
+          steel: "#415A77",
+          teal: "#329D9C",
         },
       },
     },
